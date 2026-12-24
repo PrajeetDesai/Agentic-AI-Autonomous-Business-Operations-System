@@ -1,6 +1,6 @@
 # Agentic AI Autonomous Business Operations System
 
-OpsPilot runs day-to-day business operations with eight cooperating AI agents:
+It runs day-to-day business operations with eight cooperating AI agents:
 - It triages email and reads documents.
 - It creates, prioritises and assigns tasks.
 - It runs workflows, writes reports and watches operational health.
