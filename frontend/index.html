@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsPilot – Sign in</title>
+  <meta name="description" content="OpsPilot – Agentic AI Autonomous Business Operations System">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("opspilot.theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-aside" aria-hidden="true">
+      <div class="brand" style="padding:0">
+        <div class="brand-mark">OP</div>
+        <div><div class="brand-name">OpsPilot</div><div class="brand-sub" style="color:rgba(255,255,255,.75)">Autonomous Business Operations</div></div>
+      </div>
+      <div>
+        <h1>Eight AI agents that run the busywork of your operations.</h1>
+        <p>OpsPilot triages email, reads documents, creates and prioritises tasks, runs workflows and reports on
+          performance. Anything that touches the outside world waits for a human approval.</p>
+        <div class="features">
+          <div class="feature"><strong>Email &amp; document intelligence</strong>Urgency, deadlines and action items, extracted automatically.</div>
+          <div class="feature"><strong>Smart tasks</strong>Priority scores 0–100, duplicate detection and workload-based assignment.</div>
+          <div class="feature"><strong>Workflow automation</strong>Conditions, retries, pause, resume and approval gates.</div>
+          <div class="feature"><strong>Human in the loop</strong>Signed approval records for every external action.</div>
+        </div>
+      </div>
+      <div class="small" style="color:rgba(255,255,255,.7)">Runs fully offline in Mock AI mode – no paid API keys required.</div>
+    </section>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="row between mb-16">
+          <div class="brand" style="padding:0">
+            <div class="brand-mark">OP</div>
+            <div><div class="brand-name">OpsPilot</div><div class="brand-sub">Agentic AI operations</div></div>
+          </div>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
+        </div>
+        <div class="card card-pad" id="auth-root"></div>
+        <p class="faint small mt-16" style="text-align:center">Sessions use signed JWT access tokens. Passwords are stored as bcrypt hashes.</p>
+      </div>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsPilot</title>
+  <meta name="description" content="OpsPilot – Agentic AI Autonomous Business Operations System">
+  <script>
+    (function () {
+      if (!localStorage.getItem("opspilot.token")) { location.replace("index.html"); return; }
+      var saved = localStorage.getItem("opspilot.theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark">OP</div>
+        <div><div class="brand-name">OpsPilot</div><div class="brand-sub">Autonomous operations</div></div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-footer" id="sidebar-footer"></div>
+    </aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="page" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/agents.js"></script>
+  <script src="js/pages/emails.js"></script>
+  <script src="js/pages/documents.js"></script>
+  <script src="js/pages/tasks.js"></script>
+  <script src="js/pages/workflows.js"></script>
+  <script src="js/pages/approvals.js"></script>
+  <script src="js/pages/reports.js"></script>
+  <script src="js/pages/logs.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

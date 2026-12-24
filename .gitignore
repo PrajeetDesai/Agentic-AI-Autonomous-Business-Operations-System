@@ -1,0 +1,22 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Runtime data: SQLite database, uploads, generated secret key
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Editors and OS (shared VS Code project settings are kept)
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db

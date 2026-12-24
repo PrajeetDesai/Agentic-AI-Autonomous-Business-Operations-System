@@ -1,0 +1,9 @@
+{
+  "include": ["backend", "tests", "run.py"],
+  "exclude": ["**/__pycache__", ".venv", "data", "frontend"],
+  "extraPaths": ["backend"],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "standard"
+}
