@@ -11,7 +11,7 @@ You don't need API keys or accounts to try it. By default it uses SQLite, a buil
 
 ![OpsPilot Executive Dashboard](docs/screenshots/02-dashboard.png)
 
-**Contents:** [Features](#features) · [Screenshots](#screenshots) · [How it works: input to output](#how-it-works-input-to-output) · [Try it in 5 minutes](#try-it-in-5-minutes) · [Tech stack](#tech-stack) · [Installation](#installation) · [Running](#running) · [Using each module](#using-each-module) · [API documentation](#api-documentation) · [Testing](#testing) · [Security summary](#security-summary)
+**Contents:** [Features](#features) · [Screenshots](#screenshots) · [How it works: input to output](#how-it-works-input-to-output) · [Try it in 5 minutes](#try-it-in-5-minutes) · [Tech stack](#tech-stack) · [Installation](#installation) · [Running](#running) · [Using each module](#using-each-module) · [API documentation](#api-documentation) · [Testing](#testing) · [Security summary](#security-summary) · [License](#license)
 
 ## Features
 
@@ -467,3 +467,7 @@ Safety model:
 - **Uploads:** checked for extension, size and file signature, with paths protected against traversal.
 - **No duplicate jobs:** a scheduler pass never overlaps another. A workflow cannot be started manually while a run of it is in progress, and the same event never starts the same workflow twice.
 - **Credentials:** none are hardcoded. Secrets come from the environment or `.env`, which is ignored by git.
+
+## License
+
+Released under the [MIT License](LICENSE).
