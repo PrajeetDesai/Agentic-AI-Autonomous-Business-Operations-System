@@ -1,4 +1,4 @@
-/* OpsPilot charts: validated palette, theme-aware Chart.js configs, HTML legends, crosshair, table views. */
+/* AI Business Ops charts: validated palette, theme-aware Chart.js configs, HTML legends, crosshair, table views. */
 (function () {
   "use strict";
   const { el, icon, clear, fmt } = window.OpsPilot.ui;

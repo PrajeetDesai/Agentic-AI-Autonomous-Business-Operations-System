@@ -1,4 +1,4 @@
-/* OpsPilot SPA shell: session, role-aware navigation, hash router, global search, notifications, theme. */
+/* AI Business Ops SPA shell: session, role-aware navigation, hash router, global search, notifications, theme. */
 (function () {
   "use strict";
   const { api, ui, charts } = window.OpsPilot;
@@ -235,7 +235,7 @@
   async function renderSidebarFooter() {
     const footer = document.getElementById("sidebar-footer");
     ui.clear(footer);
-    if (!ctx.can("agents:read")) { footer.appendChild(el("span", { text: "OpsPilot v1.0" })); return; }
+    if (!ctx.can("agents:read")) { footer.appendChild(el("span", { text: "AI Business Ops v1.0" })); return; }
     try {
       const status = await api.get("/agents/ai/status");
       const live = status.provider !== "mock";
@@ -243,7 +243,7 @@
         el("span", null, el("span", { class: "strong", text: live ? `AI: ${fmt.humanize(status.provider)}` : "AI: Mock mode" }),
           el("div", { class: "faint", text: live ? status.model : "Offline heuristic engine" }))));
     } catch (e) {
-      footer.appendChild(el("span", { text: "OpsPilot v1.0" }));
+      footer.appendChild(el("span", { text: "AI Business Ops v1.0" }));
     }
   }
 
@@ -280,7 +280,7 @@
     state.route = page;
     highlightNav(page);
     const item = NAV.find((n) => n.key === page);
-    document.title = `${item ? item.label : "OpsPilot"} · OpsPilot`;
+    document.title = `${item ? item.label : "AI Business Ops"} · AI Business Ops`;
     ui.clear(pageRoot);
     pageRoot.appendChild(ui.loading());
     window.scrollTo(0, 0);
@@ -306,7 +306,7 @@
     } catch (e) {
       if (e.status !== 401) {
         ui.clear(pageRoot);
-        pageRoot.appendChild(el("div", { class: "card card-pad" }, ui.empty("Cannot reach OpsPilot", e.message, "alert")));
+        pageRoot.appendChild(el("div", { class: "card card-pad" }, ui.empty("Cannot reach AI Business Ops", e.message, "alert")));
       }
       return;
     }

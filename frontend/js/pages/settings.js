@@ -318,7 +318,7 @@
       }
       if (manage && connected) {
         actions.push(ui.button("Disconnect", { size: "sm", variant: "danger", onClick: async () => {
-          if (!(await ui.confirm({ title: `Disconnect ${i.display_name}?`, message: "Stored tokens are deleted. Imported data stays in OpsPilot.", confirmLabel: "Disconnect", danger: true }))) return;
+          if (!(await ui.confirm({ title: `Disconnect ${i.display_name}?`, message: "Stored tokens are deleted. Imported data stays in AI Business Ops.", confirmLabel: "Disconnect", danger: true }))) return;
           const res = await api.post(`/integrations/${i.provider}/disconnect`); ui.toast(res.message, "success"); load();
         } }));
       }

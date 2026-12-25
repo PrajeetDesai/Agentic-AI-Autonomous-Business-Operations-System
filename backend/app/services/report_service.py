@@ -281,7 +281,7 @@ def build_report_data(db: Session, period: str, end: Optional[datetime] = None) 
 def export_csv(data: dict[str, Any], narrative: Optional[dict[str, Any]] = None) -> str:
     out = io.StringIO()
     writer = csv.writer(out)
-    writer.writerow(["OpsPilot Business Report", data.get("label", "")])
+    writer.writerow(["AI Business Ops Report", data.get("label", "")])
     writer.writerow(["Generated at", data.get("generated_at", "")])
     if narrative:
         writer.writerow([])
@@ -325,7 +325,7 @@ class _ReportPDF(FPDF):
     def header(self) -> None:
         self.set_font("Helvetica", "B", 10)
         self.set_text_color(79, 70, 229)
-        self.cell(0, 8, "OpsPilot - Autonomous Business Operations", new_x="LMARGIN", new_y="NEXT")
+        self.cell(0, 8, "Agentic AI Autonomous Business Operations System", new_x="LMARGIN", new_y="NEXT")
         self.set_draw_color(226, 232, 240)
         self.line(self.l_margin, self.get_y(), self.w - self.r_margin, self.get_y())
         self.ln(3)

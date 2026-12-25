@@ -107,7 +107,7 @@
       container.append(
         ui.pageHead("Activity Logs", "Every action taken by AI agents, workflows, users and the system, with outcome and timing", [
           live, ui.button("Refresh", { iconName: "refresh", onClick: refresh }),
-          ui.button("Export CSV", { iconName: "download", onClick: () => api.download("/logs/export", query(), "opspilot-activity.csv") })]),
+          ui.button("Export CSV", { iconName: "download", onClick: () => api.download("/logs/export", query(), "ai-business-ops-activity.csv") })]),
         el("div", { class: "toolbar" }, search, actorSel, agentSel, statusSel, levelSel, daysSel, runChip, clearBtn, summary),
         body);
       await refresh();

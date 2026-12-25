@@ -13,7 +13,7 @@ from app.core.security import hash_password
 from app.database.models import Agent, Department, Email, IntegrationConnection, Task, User, Workflow
 from app.database.session import utcnow
 
-logger = logging.getLogger("opspilot.seed")
+logger = logging.getLogger("bizops.seed")
 
 DEMO_USERS = [
     # email, name, role, department, job title

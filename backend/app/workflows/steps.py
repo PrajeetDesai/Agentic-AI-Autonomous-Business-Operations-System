@@ -263,7 +263,7 @@ STEP_TYPES: dict[str, StepType] = {s.key: s for s in [
              outputs=["report_id", "report_title", "report_headline", "report_summary"]),
     StepType("run_monitoring", "Run health check (Monitoring Agent)", "Check pending work, failures and agent health.",
              "ai", run_monitoring, outputs=["health_score", "alert_count"]),
-    StepType("notify", "Send in-app notification", "Notify users inside OpsPilot.", "notify", notify,
+    StepType("notify", "Send in-app notification", "Notify users inside the app.", "notify", notify,
              params=[{"name": "recipients", "label": "Recipients", "type": "select",
                       "options": ["leadership", "admins", "managers", "assignees", "everyone"], "default": "leadership"},
                      {"name": "title", "label": "Title", "type": "text", "hint": PARAM_TEMPLATE_HINT},

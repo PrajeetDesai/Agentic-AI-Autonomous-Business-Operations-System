@@ -72,8 +72,8 @@ BUILTIN_WORKFLOWS: list[dict[str, Any]] = [
             {"id": "email", "type": "send_email", "name": "Email escalation summary (approval required)",
              "condition": {"field": "newly_escalated", "op": "gt", "value": 0},
              "params": {"to": "managers", "subject": "Escalation: {newly_escalated} overdue task(s)",
-                        "body": "Hello,\n\n{escalation_summary}\n\nPlease review these tasks in OpsPilot.\n\n"
-                                "OpsPilot Workflow Agent"}},
+                        "body": "Hello,\n\n{escalation_summary}\n\nPlease review these tasks in AI Business Ops.\n\n"
+                                "AI Business Ops Workflow Agent"}},
         ],
     },
     {
@@ -90,7 +90,7 @@ BUILTIN_WORKFLOWS: list[dict[str, Any]] = [
                         "message": "{report_headline}", "link": "#/reports"}},
             {"id": "email", "type": "send_email", "name": "Email summary to leadership (approval required)",
              "params": {"to": "leadership", "subject": "{report_title}",
-                        "body": "{report_headline}\n\n{report_summary}\n\nOpen OpsPilot for the full report."}},
+                        "body": "{report_headline}\n\n{report_summary}\n\nOpen AI Business Ops for the full report."}},
         ],
     },
     {

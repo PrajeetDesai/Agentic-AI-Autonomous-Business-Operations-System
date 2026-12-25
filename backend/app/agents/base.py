@@ -1,4 +1,4 @@
-"""Base class for all OpsPilot agents: run tracking, statistics, error handling and logging."""
+"""Base class for all AI Business Ops agents: run tracking, statistics, error handling and logging."""
 from __future__ import annotations
 
 import logging
@@ -15,7 +15,7 @@ from app.database.models import Agent, Department
 from app.database.session import utcnow
 from app.services.log_service import log_event
 
-logger = logging.getLogger("opspilot.agents")
+logger = logging.getLogger("bizops.agents")
 
 
 class AgentError(Exception):

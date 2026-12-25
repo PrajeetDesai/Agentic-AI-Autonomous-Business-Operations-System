@@ -453,7 +453,7 @@ def draft_reply(category: str, sender_name: str | None, sender_email: str | None
         lines.append("We understand this is time-sensitive and have prioritized it accordingly.")
     else:
         lines.append("We will get back to you shortly with an update.")
-    lines += ["", "Best regards,", "OpsPilot Operations Team"]
+    lines += ["", "Best regards,", "AI Business Ops Team"]
     return "\n".join(lines)
 
 

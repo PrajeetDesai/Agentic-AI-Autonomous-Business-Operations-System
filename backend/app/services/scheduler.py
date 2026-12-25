@@ -12,7 +12,7 @@ from app.database.session import SessionLocal, utcnow
 from app.schemas.common import iso
 from app.services import settings_service
 
-logger = logging.getLogger("opspilot.scheduler")
+logger = logging.getLogger("bizops.scheduler")
 
 
 class Scheduler:
@@ -35,7 +35,7 @@ class Scheduler:
             return
         self._stop = asyncio.Event()
         self.started_at = utcnow()
-        self._task = asyncio.create_task(self._loop(), name="opspilot-scheduler")
+        self._task = asyncio.create_task(self._loop(), name="bizops-scheduler")
         logger.info("Scheduler started (interval %ss)", settings.SCHEDULER_INTERVAL_SECONDS)
 
     async def stop(self) -> None:

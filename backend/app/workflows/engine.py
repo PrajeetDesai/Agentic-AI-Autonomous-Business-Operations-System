@@ -28,9 +28,9 @@ from app.services.notification_service import notify_leadership
 from app.workflows.conditions import conditions_match
 from app.workflows.steps import STEP_TYPES, StepContext
 
-logger = logging.getLogger("opspilot.workflows")
+logger = logging.getLogger("bizops.workflows")
 
-_executor = ThreadPoolExecutor(max_workers=max(1, settings.WORKFLOW_WORKERS), thread_name_prefix="opspilot-wf")
+_executor = ThreadPoolExecutor(max_workers=max(1, settings.WORKFLOW_WORKERS), thread_name_prefix="bizops-wf")
 _inflight: set[int] = set()
 _inflight_lock = threading.Lock()
 

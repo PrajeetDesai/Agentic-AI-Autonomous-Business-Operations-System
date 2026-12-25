@@ -57,7 +57,7 @@
         }, `${a.full_name} · ${a.role}`))));
     }
     if (config.allow_registration) {
-      nodes.push(el("p", { class: "small muted mt-16" }, "New to OpsPilot? ",
+      nodes.push(el("p", { class: "small muted mt-16" }, "New to AI Business Ops? ",
         el("a", { href: "#register", onClick: (e) => { e.preventDefault(); render("register"); } }, "Create an account")));
     }
     return nodes;

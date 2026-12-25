@@ -13,7 +13,7 @@ from app.database.models import AppSetting
 AI_PROVIDERS = ("mock", "anthropic", "openai", "ollama")
 
 DEFAULT_MODELS = {
-    "mock": "opspilot-heuristic-v1",
+    "mock": "mock-heuristic-v1",
     "anthropic": "claude-opus-5-5",
     "openai": "gpt-4o-mini",
     "ollama": "llama3.1",

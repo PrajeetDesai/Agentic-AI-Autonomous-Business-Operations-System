@@ -1,4 +1,4 @@
-"""ORM models for OpsPilot."""
+"""ORM models for AI Business Ops."""
 from __future__ import annotations
 
 from datetime import datetime

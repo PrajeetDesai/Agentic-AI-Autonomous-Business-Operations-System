@@ -1,4 +1,4 @@
-"""OpsPilot FastAPI application entry point."""
+"""AI Business Ops FastAPI application entry point."""
 from __future__ import annotations
 
 import logging
@@ -20,7 +20,7 @@ from app.database.session import SessionLocal, init_db
 from app.services.scheduler import scheduler
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-logger = logging.getLogger("opspilot")
+logger = logging.getLogger("bizops")
 
 
 @asynccontextmanager

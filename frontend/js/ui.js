@@ -1,4 +1,4 @@
-/* OpsPilot UI toolkit: safe DOM building, icons, formatting, badges, modals, drawers, toasts, tables. */
+/* AI Business Ops UI toolkit: safe DOM building, icons, formatting, badges, modals, drawers, toasts, tables. */
 (function () {
   "use strict";
 

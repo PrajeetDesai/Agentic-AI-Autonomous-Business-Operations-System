@@ -88,7 +88,7 @@ def export_logs(
                          "" if log.duration_ms is None else round(log.duration_ms, 1), log.workflow_run_id or "",
                          entity])
     log_user_action(db, user, "logs.exported", "Exported activity logs as CSV", commit=True)
-    filename = f"opspilot-activity-{utcnow():%Y%m%d-%H%M}.csv"
+    filename = f"ai-business-ops-activity-{utcnow():%Y%m%d-%H%M}.csv"
     return Response(out.getvalue().encode("utf-8-sig"), media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": f'attachment; filename="{filename}"'})
 

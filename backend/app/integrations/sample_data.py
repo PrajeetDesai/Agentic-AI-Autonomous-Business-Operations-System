@@ -161,7 +161,7 @@ def _docx_bytes(now: datetime) -> bytes:
 
     document = docx.Document()
     document.add_heading("Service Agreement - Draft", level=1)
-    document.add_paragraph("This Service Agreement is entered into between OpsPilot Services LLC and Northwind "
+    document.add_paragraph("This Service Agreement is entered into between Acme Services LLC and Northwind "
                            "Logistics Inc. (the parties), effective January 1, 2027.")
     document.add_paragraph("The total contract value is $96,000 payable in quarterly installments. Either party may "
                            "terminate with 60 days written notice. Governing law: State of New York.")

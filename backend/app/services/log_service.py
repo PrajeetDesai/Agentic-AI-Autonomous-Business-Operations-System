@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.database.models import ExecutionLog, User
 
-logger = logging.getLogger("opspilot")
+logger = logging.getLogger("bizops")
 
 
 def log_event(

@@ -1,6 +1,6 @@
 Vendor Agreement Renewal - Northwind Supplies
 
-This agreement between OpsPilot Ltd and Northwind Supplies (the parties) covers warehouse logistics services.
+This agreement between Acme Ltd and Northwind Supplies (the parties) covers warehouse logistics services.
 The current agreement expires on January 31, 2027. The renewal has an effective date of February 1, 2027
 and includes a 6% price increase ($48,000 per year). Termination requires 60 days written notice by either party.
 

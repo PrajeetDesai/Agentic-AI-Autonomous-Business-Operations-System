@@ -1,4 +1,4 @@
-"""Start OpsPilot: the FastAPI backend (API + docs) and a static server for the web UI.
+"""Start AI Business Ops: the FastAPI backend (API + docs) and a static server for the web UI.
 
 Usage:
     python run.py                    # backend http://localhost:8070, frontend http://localhost:5173
@@ -49,12 +49,12 @@ def _port_in_use(host: str, port: int) -> bool:
 
 def serve_frontend(host: str, port: int) -> ThreadingHTTPServer:
     server = _FrontendServer((host, port), functools.partial(_FrontendHandler, directory=str(FRONTEND)))
-    threading.Thread(target=server.serve_forever, name="opspilot-frontend", daemon=True).start()
+    threading.Thread(target=server.serve_forever, name="bizops-frontend", daemon=True).start()
     return server
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run OpsPilot")
+    parser = argparse.ArgumentParser(description="Run AI Business Ops")
     parser.add_argument("--host", default="127.0.0.1", help="Interface to bind (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8070, help="Backend port (default: 8070)")
     parser.add_argument("--frontend-port", type=int, default=5173, help="Frontend port (default: 5173)")
@@ -70,7 +70,7 @@ def main() -> None:
     ports = [args.port] + ([] if args.backend_only else [args.frontend_port])
     busy = [port for port in ports if _port_in_use(args.host, port)]
     if busy:
-        sys.exit(f"Port {' and '.join(map(str, busy))} already in use - OpsPilot is probably already running.\n"
+        sys.exit(f"Port {' and '.join(map(str, busy))} already in use - AI Business Ops is probably already running.\n"
                  f"Stop the other copy (Ctrl+C in its terminal), or find it with:  netstat -ano | findstr :{busy[0]}\n"
                  "and end it with:  taskkill /PID <pid> /F")
 

@@ -27,7 +27,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.services import settings_service
 
-logger = logging.getLogger("opspilot.ai")
+logger = logging.getLogger("bizops.ai")
 T = TypeVar("T", bound=BaseModel)
 
 

@@ -1,4 +1,4 @@
-"""Registry of the eight OpsPilot agents."""
+"""Registry of the eight AI Business Ops agents."""
 from __future__ import annotations
 
 from app.agents.base import BaseAgent

@@ -1,1 +1,1 @@
-"""OpsPilot package."""
+"""AI Business Ops package."""

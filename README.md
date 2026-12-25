@@ -1,6 +1,6 @@
 # Agentic AI Autonomous Business Operations System
 
-It runs day-to-day business operations with eight cooperating AI agents:
+**AI Business Ops** runs day-to-day business operations with eight cooperating AI agents:
 - It triages email and reads documents.
 - It creates, prioritises and assigns tasks.
 - It runs workflows, writes reports and watches operational health.
@@ -9,7 +9,7 @@ Sensitive external actions, such as sending email or changing a calendar, always
 
 You don't need API keys or accounts to try it. By default it uses SQLite, a built-in **Mock AI** engine and mock integrations.
 
-![OpsPilot Executive Dashboard](docs/screenshots/02-dashboard.png)
+![AI Business Ops executive dashboard](docs/screenshots/02-dashboard.png)
 
 **Contents:** [Features](#features) · [Screenshots](#screenshots) · [How it works: input to output](#how-it-works-input-to-output) · [Try it in 5 minutes](#try-it-in-5-minutes) · [Tech stack](#tech-stack) · [Installation](#installation) · [Running](#running) · [Using each module](#using-each-module) · [API documentation](#api-documentation) · [Testing](#testing) · [Security summary](#security-summary) · [License](#license)
 
@@ -135,7 +135,7 @@ Also, please schedule a call with our operations manager this week to review the
 | Department | Operations |
 | Summary | One paragraph describing the outage and the two requests |
 | Action items | 2, each with a priority and a due date |
-| Deadlines | 1 (tomorrow) |
+| Deadlines | 2: "tomorrow" and "this week" |
 
 **Step 2: the Task, Priority and assignment steps turn the action items into work.**
 
@@ -144,7 +144,9 @@ Also, please schedule a call with our operations manager this week to review the
 | Task | Priority | Score | Assigned to |
 |---|---|---|---|
 | Restore the system as soon as possible and send us a root-cause report by tomorrow | Critical | 89 | Emma Wilson (Operations) |
-| Also, please schedule a call with our operations manager this week to review the incident | High | 74 | Ethan Clark (Operations) |
+| Also, please schedule a call with our operations manager this week to review the incident | Critical | 81 | Ethan Clark (Operations) |
+
+Due dates are worked out from the day the email arrives, so scores depend on the date. This run was on a Friday: "this week" meant the same day, which pushed the second task to Critical.
 
 The task drawer shows why a task got its score. For the first task:
 
@@ -189,7 +191,7 @@ sequenceDiagram
 **Input.** On **Document Intelligence**, drop a file onto the upload area with **Analyse immediately** ticked. Accepted types are PDF, DOCX, XLSX, CSV and TXT. The file used here is [`docs/Vendor-contract-renewal.txt`](docs/Vendor-contract-renewal.txt):
 
 ```text
-This agreement between OpsPilot Ltd and Northwind Supplies (the parties) covers warehouse logistics services.
+This agreement between Acme Ltd and Northwind Supplies (the parties) covers warehouse logistics services.
 The current agreement expires on January 31, 2027. The renewal has an effective date of February 1, 2027
 and includes a 6% price increase ($48,000 per year). ...
 
@@ -212,7 +214,7 @@ The file is checked for extension, size and signature before the Document Agent 
 | Summary | What the agreement covers and when it expires |
 | Deadlines | 6: Jan 31 (expiry), Feb 1 (effective date), Jan 10, Jan 15, Jan 20 and Jan 28 |
 | Requests | 4, which became **4 tasks** with due dates |
-| Entities | OpsPilot Ltd, $48,000 and six dates |
+| Entities | Acme Ltd, $48,000 and six dates |
 
 | Analysis | Tasks created |
 |---|---|
@@ -236,10 +238,10 @@ The file is checked for extension, size and signature before the Document Agent 
 While the app is running, the background scheduler starts due workflows: escalation every hour, the summary daily and the department report weekly. The terminal shows lines like these:
 
 ```text
-INFO opspilot: [workflow:Overdue Task Escalation] workflow.step_completed - 'Overdue Task Escalation' run #4: Detect overdue tasks completed
-INFO opspilot: [agent:Reporting Agent] agent.reporting.completed - Generated Daily Business Summary - Dec 24, 2026: 0 tasks completed (0.0% completion rate), 8 overdue
-INFO opspilot: [system:Overdue Task Escalation (Workflow Agent)] approval.requested - Approval requested: Send email: Escalation: 2 overdue task(s)
-INFO opspilot: [agent:Workflow Agent] agent.workflow.completed - Run #4 waiting for approval #3 (Email escalation summary (approval required))
+INFO bizops: [workflow:Overdue Task Escalation] workflow.step_completed - 'Overdue Task Escalation' run #4: Detect overdue tasks completed
+INFO bizops: [agent:Reporting Agent] agent.reporting.completed - Generated Daily Business Summary - Dec 24, 2026: 0 tasks completed (0.0% completion rate), 8 overdue
+INFO bizops: [system:Overdue Task Escalation (Workflow Agent)] approval.requested - Approval requested: Send email: Escalation: 2 overdue task(s)
+INFO bizops: [agent:Workflow Agent] agent.workflow.completed - Run #4 waiting for approval #3 (Email escalation summary (approval required))
 ```
 
 "Waiting for approval" is expected. The run pauses at its approval gate. Once someone decides in the **Approval Center**, the run finishes.
@@ -362,7 +364,7 @@ python run.py
 | Backend API | http://localhost:8070/api |
 | API documentation | http://localhost:8070/docs |
 
-On first start, OpsPilot creates `data/opspilot.db` and seeds demo data. Stop it with Ctrl+C.
+On first start, the app creates `data/opspilot.db` and seeds demo data. Stop it with Ctrl+C.
 
 Options:
 - `python run.py --backend-only` starts only the backend. You can still open the app at http://localhost:8070, because the backend also serves the frontend.

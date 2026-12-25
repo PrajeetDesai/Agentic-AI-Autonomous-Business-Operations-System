@@ -1,4 +1,4 @@
-# OpsPilot backend dependencies (tested with Python 3.12)
+# AI Business Ops backend dependencies (tested with Python 3.12)
 # Install: python -m pip install -r backend/requirements.txt
 
 # Web API

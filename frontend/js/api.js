@@ -1,4 +1,4 @@
-/* OpsPilot API client: JWT handling, JSON/multipart requests, error normalisation and downloads. */
+/* AI Business Ops API client: JWT handling, JSON/multipart requests, error normalisation and downloads. */
 (function () {
   "use strict";
 
@@ -74,7 +74,7 @@
     try {
       response = await fetch(buildUrl(path, query), { method, headers, body: payload });
     } catch (err) {
-      throw new ApiError("Cannot reach the OpsPilot server. Check that the backend is running.", 0, null);
+      throw new ApiError("Cannot reach the AI Business Ops server. Check that the backend is running.", 0, null);
     }
     if (response.status === 401 && auth && !path.startsWith("/auth/login")) {
       clearSession();

@@ -156,7 +156,7 @@
       try {
         const r = await api.get(`/reports/saved/${id}`);
         const data = r.data || {};
-        d.setTitle(r.title, el("span", { class: "row" }, ui.badge(r.report_type, "accent"), el("span", { class: "faint small", text: `${fmt.date(r.period_start)} – ${fmt.date(r.period_end)} · ${r.generated_by || "OpsPilot"}` })));
+        d.setTitle(r.title, el("span", { class: "row" }, ui.badge(r.report_type, "accent"), el("span", { class: "faint small", text: `${fmt.date(r.period_start)} – ${fmt.date(r.period_end)} · ${r.generated_by || "AI Business Ops"}` })));
         const t = data.tasks || {};
         d.setBody(el("div", null, narrativeView(r.narrative),
           el("div", { class: "section-title", text: "Key metrics" }),
@@ -212,8 +212,8 @@
         ui.clear(exportBtns);
         if (state.tab === "live" && ctx.can("reports:export")) {
           exportBtns.append(
-            ui.button("CSV", { iconName: "download", title: "Export this period as CSV", onClick: () => api.download("/reports/export", { period: state.period, format: "csv" }, `opspilot-${state.period}-report.csv`) }),
-            ui.button("PDF", { iconName: "download", title: "Export this period as PDF", onClick: () => api.download("/reports/export", { period: state.period, format: "pdf" }, `opspilot-${state.period}-report.pdf`) }));
+            ui.button("CSV", { iconName: "download", title: "Export this period as CSV", onClick: () => api.download("/reports/export", { period: state.period, format: "csv" }, `ai-business-ops-${state.period}-report.csv`) }),
+            ui.button("PDF", { iconName: "download", title: "Export this period as PDF", onClick: () => api.download("/reports/export", { period: state.period, format: "pdf" }, `ai-business-ops-${state.period}-report.pdf`) }));
         }
       }
 

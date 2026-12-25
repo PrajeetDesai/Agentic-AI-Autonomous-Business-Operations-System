@@ -58,7 +58,7 @@ class Settings:
     """Runtime settings. Values are read once at import time."""
 
     def __init__(self) -> None:
-        self.APP_NAME = "OpsPilot"
+        self.APP_NAME = "AI Business Ops"
         self.APP_TAGLINE = "Agentic AI Autonomous Business Operations System"
         self.VERSION = "1.0.0"
         self.ENV = _env("OPSPILOT_ENV", "development")
